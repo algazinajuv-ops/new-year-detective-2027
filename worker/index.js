@@ -18,7 +18,7 @@ async function snapshot(db,room,player){
  const players=await readPlayers(db,room.code), current=STAGES[room.stage-1], stage=room.stage, done=stage>STAGES.length, isHost=room.host===player.role;
  const list=rolesFor(room.mode).map(r=>({ ...roleInfo(r),joined:players.some(p=>p.role===r),ready:players.some(p=>p.role===r&&p.ready===stage)}));
  const response={code:room.code,mode:room.mode,stage,isHost,role:roleInfo(player.role),intro:ROLES[player.role].intro,people:list,caseIntro:CASE_INTRO,stageCount:STAGES.length,attempts:room.attempts,hintCount:room.hint_count,startedAt:room.started_at,complete:done,lastEvent:room.last_event,allReady:list.every(p=>p.joined&&p.ready),allJoined:list.every(p=>p.joined)};
- if(current){response.current={title:current.title,subtitle:current.subtitle,room:current.room,duration:current.duration,scene:current.scene,task:current.task,inputRole:inputRole(stage,room.mode),fields:player.role===inputRole(stage,room.mode)?current.fields:[],clues:cluesFor(current,player.role,room.mode),hints:current.hints.slice(0,room.hint_count)};}
+ if(current){response.current={candidates:stage===2&&player.role===inputRole(stage,room.mode)?SUSPECTS.map(({id,name,job,look,initial})=>({id,name,job,look,initial})):null,title:current.title,subtitle:current.subtitle,room:current.room,duration:current.duration,scene:current.scene,task:current.task,inputRole:inputRole(stage,room.mode),fields:player.role===inputRole(stage,room.mode)?current.fields:[],clues:cluesFor(current,player.role,room.mode),hints:current.hints.slice(0,room.hint_count)};}
  if(stage>1)response.notebook=STAGES.slice(0,Math.min(stage-1,STAGES.length)).map((s,i)=>({n:i+1,title:s.title,clues:cluesFor(s,player.role,room.mode),result:s.success}));
  if(done)response.ending=ENDING;
  return json(response);
@@ -93,8 +93,9 @@ async function api(req,env,path){
  const newRoom=await readRoom(db,code);return snapshot(db,newRoom,player);
 }
 export default {async fetch(req,env){const url=new URL(req.url);try{
+ if(url.pathname.startsWith('/assets/') && req.method==="GET"){const name=url.pathname.slice(8);const encoded=Object.hasOwn(ASSETS,name)?ASSETS[name]:null;if(!encoded)return new Response("Not found",{status:404});const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));return new Response(bytes,{headers:{"Content-Type":"image/jpeg","Cache-Control":"public,max-age=86400","X-Content-Type-Options":"nosniff"}})}
  if(url.pathname.startsWith('/api/'))return await api(req,env,url.pathname);
- if(url.pathname==="/" && req.method==="GET")return new Response(PAGE,{headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-cache","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer","Content-Security-Policy":"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'"}});
+ if(url.pathname==="/" && req.method==="GET")return new Response(PAGE,{headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-cache","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer","Content-Security-Policy":"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'"}});
  if(url.pathname==="/favicon.ico")return new Response(null,{status:204});
  return new Response("Not found",{status:404});
  }catch(e){console.error("Game operation failed",String(e?.message||e));return err("Связь с архивом прервалась. Попробуйте ещё раз.",503);}
