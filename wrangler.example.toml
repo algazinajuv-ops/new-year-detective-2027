@@ -1,0 +1,7 @@
+name = "new-year-detective"
+main = "dist/server/index.js"
+compatibility_date = "2026-12-01"
+[[d1_databases]]
+binding = "DB"
+database_name = "new-year-detective"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
