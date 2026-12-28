@@ -1,6 +1,6 @@
 # Дело о пропавшей звезде · Северная роза
 
-**Без спойлеров:** это новогодняя семейная игра для 4–5 человек, у каждого свой экран. Открывайте личные улики, обсуждайте версии вслух и по очереди вводите общие решения. Пять раундов, подсказки, вступления, общий финал. На входе есть самостоятельный пробный эпизод с механической шкатулкой, скрытой пластиной и переключателями, без спойлеров к основному делу.
+**Без спойлеров:** это новогодняя семейная игра для 2–15 человек, у каждого свой экран. Открывайте личные улики, обсуждайте версии вслух и по очереди вводите общие решения. Пять раундов, подсказки, вступления, общий финал. На входе есть самостоятельный пробный эпизод с механической шкатулкой, скрытой пластиной и переключателями, без спойлеров к основному делу.
 
 > Внимание: файлы worker/game.js и scripts/test.mjs содержат сюжет, ответы и развязку. Если собираетесь играть, не открывайте их.
 
@@ -39,3 +39,9 @@ npm run dev
 Для облачного запуска задайте Worker binding DB на D1 и примените SQL-миграцию. Игроки не вводят паспортные, контактные или иные личные данные; роль, код комнаты и игровой токен нужны только для текущего дела. Сервер не включает ответы и улики других игроков в исходную страницу. Комната становится недоступной после 7 дней без обновлений. Ссылка на игру открытая, код каждой комнаты случайный; не публикуйте приватные приглашения в общих каналах.
 
 Сюжет, оформление, графика и персонажи оригинальные. Сходство с реальными людьми случайно. Библиотека формирования QR-кода поставляется с собственной лицензией.
+
+## Universal party mode
+
+Choose one of three original cases, 2–15 players, custom nickname, portrait and a unique detective role with easy, medium or hard difficulty. Each case has five rounds; a separate solo training story runs entirely in the browser. The public page has no room registry. Joining requires the 8-character invitation code and players receive a random device token. Returning to the landing page retains only that device’s session. The host can explicitly close the room for all participants. Additive migrations preserve legacy rooms. All assets are original fictional illustrations.
+
+Run `npm test` for legacy and universal API coverage, including every player count and all three stories. The source and test files contain plot spoilers; do not read them if you plan to play.
