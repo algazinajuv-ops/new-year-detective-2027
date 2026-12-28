@@ -34,7 +34,31 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,8.5vw,57px);font-weight:normal;line-
 
 .adult-consent{display:flex;align-items:flex-start;gap:8px;padding:12px;background:#edd4b3;border:1px solid #a74d40;margin:12px 0;color:#6b3530;font-size:13px;line-height:1.35}.adult-consent input{width:20px;height:20px;flex-shrink:0;accent-color:#7b352e}.adult-card{border-color:#9c4a3c}.adult-card small{color:#7b382e}.scene-explore{position:relative;width:100%;margin:12px 0}.scene-explore .scene-picture{display:block;width:100%;aspect-ratio:1;object-fit:cover;margin:0}.scene-hotspot{position:absolute;transform:translate(-50%,-50%);width:38px;height:38px;min-width:0;min-height:0;border:1px solid #e8c66daa;border-radius:50%;background:#dfbf6430;box-shadow:0 0 0 6px #ead39d18;padding:0;color:#f4df9a}.scene-hotspot:focus-visible{outline:2px solid #f5dfb2}.scene-hotspot.found{background:#304d35a0}.explore-note{font-style:italic}.receipt-number{display:block;font:700 29px/1.1 Georgia,serif;color:#482d1c;margin:8px 0!important;text-align:center;letter-spacing:.04em}.receipt-date{display:block;font:600 14px/1.2 Georgia,serif;color:#5a3b25;text-align:center}.practice-ticket .ticket-number{display:block;font:700 21px/1.15 Georgia,serif;letter-spacing:.015em;color:#3c251a}.practice-ticket{grid-template-rows:auto auto auto;gap:7px}.practice-ticket span:last-child{font-size:17px;font-weight:600;color:#4e3727;letter-spacing:.03em}
 .magic-ticket{display:grid;justify-items:center;gap:4px;padding:13px;width:100%;margin:-5px 0 14px;background:linear-gradient(140deg,#4f3724,#6a4b2c);color:#f2d89e;border:2px solid #a68b56;box-shadow:inset 0 0 0 2px #3f2a1c;letter-spacing:.03em}.magic-ticket span{font-size:16px}.magic-ticket small{font-size:11px;font-weight:400;letter-spacing:0}/* Independent visual novel UI, constrained to the existing modal. */
-.novel-shell{max-width:100%;min-width:0;color:#422d21}.novel-shell h2{margin:8px 0 12px;font:700 clamp(24px,6.8vw,36px)/1.13 Georgia,serif;color:#3a2a21;overflow-wrap:anywhere}.novel-image{display:block;width:100%;height:auto;max-height:300px;aspect-ratio:16/10;object-fit:cover;border:3px double #b58b53;border-radius:3px;box-shadow:0 3px 8px #3a2a2133;margin:10px 0 15px}.novel-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.novel-step{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#755e42}.novel-text{padding:2px 0 4px;line-height:1.55}.novel-paragraph,.novel-intro{font-size:16px;line-height:1.6;margin:0 0 13px;overflow-wrap:anywhere}.novel-dialogue{border-left:2px solid #9a7550;padding-left:12px;color:#523d29;font-style:italic}.novel-choice-label{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:#846541;margin:10px 0 8px}.novel-choices,.novel-actions{display:grid;grid-template-columns:1fr;gap:8px}.novel-choice{display:block;width:100%;min-height:48px;text-align:left;background:#e6d2aa;color:#422d21;padding:12px 14px;line-height:1.35;white-space:normal;overflow-wrap:anywhere;border:1px solid #9e7946;border-radius:4px;box-shadow:inset 0 0 0 1px #fff3d4a0;transition:background .15s}.novel-choice:hover,.novel-choice:focus-visible{background:#d4be91;outline:2px solid #607557;outline-offset:1px}.novel-footer{display:flex;flex-direction:column;gap:6px;border-top:1px solid #ab8d5d75;padding-top:12px;margin-top:16px;text-align:center}.novel-footer span,.novel-ending-note{font-size:12px;line-height:1.4;color:#795e42}.novel-ending-note{padding:12px;border:1px solid #b68b53;margin:8px 0 16px}.novel-shell .wide{white-space:normal;line-height:1.35;min-height:46px}.novel-shell .quiet{color:#755339}.novel-shell .tag{max-width:100%;white-space:normal}
+/* The visual novel is a fullscreen scene player, isolated from other dialogs. */
+.dialog.novel-mode:has(.novel-shell){padding:0;align-items:stretch;background:#100f0f;overflow:hidden;backdrop-filter:none}
+.dialog.novel-mode:has(.novel-shell)>.paper{width:100%;height:100%;max-width:none;min-height:0;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#13120f;box-shadow:none;overflow:hidden;isolation:isolate}
+.dialog.novel-mode:has(.novel-shell)>.paper::before,.dialog.novel-mode:has(.novel-shell)>.paper::after{display:none}
+.novel-shell{width:100%;height:100vh;height:100dvh;min-height:0;position:relative;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;color:#f8eedc;background:#211c17;font-family:Georgia,'Times New Roman',serif}
+.novel-scene-art{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center 42%;z-index:0}
+.novel-scene-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#100e0bb8 0%,#100e0b15 24%,#100e0b00 40%,#14110f6e 68%,#100e0be8 100%)}
+.novel-top{position:relative;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:max(15px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));color:#f9ecd4;text-shadow:0 2px 6px #0008}
+.novel-top>div{display:flex;flex-direction:column;gap:4px;max-width:85%}.novel-tag,.novel-kicker{display:inline-block;font:600 10px/1.3 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e4c69a}.novel-scene-title{font:600 clamp(16px,4vw,25px)/1.2 Georgia,serif;color:#fff4db;overflow-wrap:anywhere}
+.novel-exit{width:42px;height:42px;flex-shrink:0;min-width:42px;padding:0;border:1px solid #d6b17c90;background:#181311c9;border-radius:50%;font:400 18px system-ui,sans-serif;color:#f9ead0;box-shadow:0 4px 14px #0006;display:grid;place-items:center;touch-action:manipulation}
+.novel-start-card{position:relative;z-index:2;width:min(620px,calc(100% - 32px));margin:0 auto max(18px,env(safe-area-inset-bottom));padding:clamp(20px,4vw,30px);box-sizing:border-box;max-height:70%;overflow:auto;background:linear-gradient(145deg,#27231df2,#171713fa);border:1px solid #bca16f;border-radius:3px;box-shadow:0 14px 40px #0008;text-align:center}
+.novel-start-card h2{color:#fff1cf!important;margin:8px 0 12px!important;font:600 clamp(28px,6.6vw,48px)/1.09 Georgia,serif;letter-spacing:-.02em;text-shadow:0 2px 5px #0008}.novel-start-card p{color:#e9dfcf;font:400 clamp(14px,3.8vw,17px)/1.6 Georgia,serif;margin:0 auto 18px;max-width:46ch}.novel-start-card small{display:block;color:#cebc9b;font:11px/1.4 system-ui,sans-serif;margin:12px 0 0}
+.novel-dialog-zone{position:relative;z-index:2;width:min(820px,calc(100% - 24px));margin:0 auto max(8px,env(safe-area-inset-bottom));flex-shrink:1;max-height:88%;overflow:auto;scrollbar-width:thin;box-sizing:border-box;padding:0 1px}
+.novel-dialog-panel{min-width:0;margin:0 auto;position:relative;padding:16px 18px 10px;background:linear-gradient(140deg,#26231ef5,#151714fa);border:1px solid #c8a772;border-top:2px solid #dfbe82;border-radius:4px;box-shadow:0 12px 38px #0009,inset 0 0 0 3px #d1ad6e14;color:#f7ecd5}
+.novel-dialog-main{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:start;gap:15px;min-height:106px}.novel-portrait,.novel-narrator{width:104px;aspect-ratio:1;box-sizing:border-box;border:1px solid #c3a470;border-radius:3px;overflow:hidden;background:#3e3426;box-shadow:0 5px 15px #0006}.novel-portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}.novel-narrator{display:grid;place-items:center;color:#e0c58e;font-size:33px;background:radial-gradient(circle,#51432b,#211e17)}
+.novel-dialog-copy{min-width:0;display:block;padding:1px 0 0}.novel-speaker{display:inline-block;font:600 11px/1.2 system-ui,sans-serif;letter-spacing:.11em;text-transform:uppercase;background:#c09f68;color:#211b14;padding:5px 10px;border-radius:0 3px 3px 0;margin:0 0 8px;max-width:100%;box-sizing:border-box}.novel-line{margin:0!important;color:#fff4df!important;font:400 clamp(16px,4.2vw,21px)/1.43 Georgia,serif;overflow-wrap:anywhere;white-space:normal;hyphens:auto}
+.novel-dialog-bottom{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:12px;border-top:1px solid #b49b6a3d;padding-top:8px}.novel-progress{font:11px/1 system-ui,sans-serif;color:#c5b99b;text-align:right}.novel-next,.novel-back-line{border:1px solid #b69a67;background:#2c2a22;color:#e9d8b8;border-radius:3px;min-height:40px;padding:6px 12px;font:600 14px/1.3 system-ui,sans-serif;white-space:normal;box-sizing:border-box;touch-action:manipulation}
+.novel-next{display:flex;align-items:center;justify-content:center;gap:12px;background:#d1b070;color:#231f17;border-color:#e4c991;min-width:110px}.novel-next span{font-size:23px;line-height:1}.novel-back-line{padding:3px 10px;background:transparent;font-size:13px;border-color:#9c845377}.novel-back-line:disabled{opacity:.3;cursor:default}.novel-next:hover,.novel-next:focus-visible,.novel-choice:hover,.novel-choice:focus-visible{outline:2px solid #ecd09b;outline-offset:2px}.novel-save{display:block;text-align:right;line-height:1.2;color:#dbcead;text-shadow:0 1px 4px #000;font:10px/1.2 system-ui,sans-serif;margin:5px 3px 0}
+.novel-choice-panel{max-width:680px;padding:18px}.novel-choice-title{font:600 clamp(19px,5vw,26px)/1.2 Georgia,serif;color:#f7e6bf;margin-bottom:12px}.novel-actions{display:grid;gap:8px;grid-template-columns:1fr}.novel-choice{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;text-align:left;white-space:normal;overflow-wrap:anywhere;min-height:49px;box-sizing:border-box;border:1px solid #b99c68;color:#f5e5c4;background:#3b3326;padding:11px 14px;font:400 clamp(14px,3.8vw,17px)/1.3 Georgia,serif;border-radius:3px;touch-action:manipulation;box-shadow:none}.novel-choice.primary{background:#d1b070;color:#261f15;font-weight:600}.novel-choice span[aria-hidden]{font:20px/1 system-ui,sans-serif;flex-shrink:0}.novel-choice-panel .novel-back-line{width:100%;margin-top:10px}.novel-ending-note{margin:0 0 10px;color:#dfcfae;font-size:15px;line-height:1.45}
+@media (max-width:520px){.novel-shell{min-height:0}.novel-scene-art{object-position:center 34%}.novel-top{padding-top:max(12px,env(safe-area-inset-top));padding-left:12px;padding-right:12px}.novel-dialog-zone{width:calc(100% - 16px);max-height:81%;margin-bottom:max(5px,env(safe-area-inset-bottom))}.novel-dialog-panel{padding:12px 11px 8px}.novel-dialog-main{grid-template-columns:73px minmax(0,1fr);gap:10px;min-height:112px}.novel-portrait,.novel-narrator{width:73px}.novel-narrator{font-size:25px}.novel-line{font-size:17px;line-height:1.38}.novel-speaker{font-size:10px;margin-bottom:6px;padding:4px 7px}.novel-dialog-bottom{margin-top:8px;gap:8px;padding-top:6px}.novel-next,.novel-back-line{min-height:44px}.novel-choice-panel{padding:14px 12px}.novel-choice{font-size:15px;min-height:51px}.novel-start-card{width:calc(100% - 24px);padding:18px}.novel-start-card h2{font-size:32px}.novel-save{font-size:9px}}
+@media (max-height:470px) and (orientation:landscape){.novel-top{padding-top:6px}.novel-dialog-zone{width:min(720px,calc(100% - 20px));max-height:75%;margin-bottom:4px}.novel-dialog-panel{padding:8px 10px}.novel-dialog-main{grid-template-columns:65px minmax(0,1fr);min-height:65px;gap:10px}.novel-portrait,.novel-narrator{width:65px}.novel-line{font-size:16px;line-height:1.25}.novel-start-card{max-height:80%;padding:12px}.novel-start-card h2{font-size:26px}}
+@media(prefers-reduced-motion:reduce){.novel-shell *{transition:none!important;animation:none!important}}
+
+.novel-dialog-main[data-novel-tap]{cursor:pointer;touch-action:manipulation}
+
 
 .novel-card{border:2px solid #577353;background:#d9d3ad}.novel-card small{color:#4b613f}.prop-picture{display:block;width:100%;height:auto;max-height:250px;object-fit:cover;aspect-ratio:4/3;border:3px double #b68b53;box-shadow:0 3px 8px #21160c35;margin:10px 0 12px}.prop-inspection{margin:8px 0 10px}.sample-board{padding:10px;border:1px solid #b38d58;background:#e4cca1}.sample-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.sample-grid>div{min-width:0;padding:8px;border:1px solid #aa8652;background:#efdbb2;text-align:center}.sample-grid .artwork{max-width:100%;height:100px}.sample-board .wheels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.sample-board .digit-wheel{min-width:0;width:100%;padding:5px;font-size:23px}.sample-board .paper{margin:8px 0}.sample-board .symbol{min-width:0}
 .role-preview{display:grid;gap:6px;padding:12px;background:#dfcda8;border:1px solid #a68b60;border-radius:4px;margin:6px 0 16px}.role-preview h3{margin:0;font:700 19px/1.2 Georgia,serif}.role-preview p{font-size:13px;line-height:1.35;margin:0 0 6px}.role-preview>.tag{justify-self:start}.role-dialog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.practice-ticket{position:relative;overflow:hidden;border:2px solid #96703d!important;border-radius:9px!important;min-height:119px;background:radial-gradient(circle at 50% 0%,#f6e5bb,#ddbf88 88%)!important;box-shadow:inset 0 0 0 3px #f4e0b0,inset 0 0 0 4px #b58a54,0 3px 6px #6b4c3435!important;padding:11px 8px 14px!important}.practice-ticket:before,.practice-ticket:after{content:"";position:absolute;top:44%;width:13px;height:13px;border:1px solid #96703d;border-radius:50%;background:#dfcda7;pointer-events:none}.practice-ticket:before{left:-8px}.practice-ticket:after{right:-8px}.practice-ticket strong{border-top:1px dashed #aa8453;border-bottom:1px dashed #aa8453;padding:6px 0;min-width:80%;text-shadow:0 1px #fff3d4}.practice-ticket span:first-child{line-height:1.1;filter:drop-shadow(0 1px 0 #f6e1ba);font-size:27px!important}.practice-ticket.selected{outline:2px solid #587b5b;outline-offset:2px;background:#d3d9b8!important}.receipt-number{font-size:34px!important;letter-spacing:.03em;line-height:1.2!important;color:#41291a!important;text-shadow:0 1px #fff6dd}.receipt-date{font-size:16px!important}
@@ -62,7 +86,7 @@ const star=()=>'<svg class="star-art" viewBox="0 0 200 140" aria-hidden="true"><
 function showToast(t){document.querySelector(".toast")?.remove();const el=document.createElement("div");el.className="toast";el.setAttribute("role","status");el.textContent=t;document.body.appendChild(el);clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.remove(),3000)}
 function showErr(t,id="error"){const el=document.getElementById(id);if(el){el.textContent=t;el.classList.toggle("show",!!t)}else if(t)showToast(t)}
 async function request(path,data,withoutSession=false){const response=await fetch("/api/"+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(withoutSession?data:{...session,...data}),cache:"no-store"});let out;try{out=await response.json()}catch{throw Object.assign(new Error("Архив недоступен. Переподключитесь к интернету."),{status:response.status})}if(!response.ok)throw Object.assign(new Error(out.error||"Ошибка связи."),{status:response.status});return out}
-function openModal(html,preserveScroll=false){const prev=preserveScroll?modal.scrollTop:0;modal.innerHTML='<div class="paper">'+html+'</div>';modal.hidden=false;document.body.classList.add("modal-open");modal.scrollTop=prev;modal.querySelector("button")?.focus({preventScroll:true})}function closeModal(){modal.hidden=true;modal.innerHTML="";document.body.classList.remove("modal-open")}
+function openModal(html,preserveScroll=false){const prev=preserveScroll?modal.scrollTop:0;modal.innerHTML='<div class="paper">'+html+'</div>';modal.hidden=false;document.body.classList.add("modal-open");modal.scrollTop=prev;modal.querySelector("button")?.focus({preventScroll:true})}function closeModal(){modal.classList.remove("novel-mode");modal.hidden=true;modal.innerHTML="";document.body.classList.remove("modal-open")}
 function startSession(s){session=s;saveStore(storageKey,s);resumeRoom()}
 function resumeRoom(){if(!session)return;onHome=false;saveStore(homeKey,false);viewEpoch++;state=null;renderKey="";closeModal();app.innerHTML='<section class="hero"><h2>Возвращаемся к делу…</h2></section>';scrollTo({top:0,behavior:"instant"});startPolling();refresh(true)}
 function goHome(){if(!session||actionBusy)return;onHome=true;saveStore(homeKey,true);viewEpoch++;stopPolling();closeModal();renderLanding();scrollTo({top:0,behavior:"instant"})}
@@ -347,12 +371,12 @@ const winterNovel = (() => {
     ], [choice('Подсесть. Выслушать её.', 'confide', {trust:true}), choice('Взять конверт, но попросить объяснить его значение.', 'formal',{trust:false})]),
     confide: scene('Девушка у фонаря','train-platform.jpg',[
       'Она представляется Ниной. Её дед, часовщик Бельский, тридцать лет подряд начинал новогодний праздник одним и тем же коротким вальсом. Сегодня он впервые отказался выйти.',
-      '— Бабушка этой зимой уехала к сестре в другой город. Дед говорит, что мелодия осталась их общей, и теперь он не хочет играть её никому. Но я нашла письмо бабушки. Она написала его ещё осенью прошлого года, перед первым снегом. Дед не знает.',
+      '— Бабушка этой зимой уехала к сестре в другой город. Дед привык играть вместе с ней и отказался выступать один. Но я нашла письмо бабушки. Она оставила его перед отъездом, а дед ещё не прочёл.',
       'Нина не просит уговаривать его. Она лишь хочет, чтобы он прочёл письмо и сам решил, как провести вечер. Гудит паровоз. На конверте нет ни печати, ни обратного адреса.'
     ],[choice('Пообещать передать письмо только адресату.', 'conductor', {promise:true}),choice('Сказать, что не станешь давать обещаний, пока не найдёшь Бельского.', 'conductor',{promise:false})]),
     formal: scene('Отправление','train-platform.jpg',[
-      '— Нина, — говорит девушка, поняв, что ты всё-таки готов помочь. — Бельский мой дед. Он должен был сыграть вальс на площади, но не захотел. В конверте письмо бабушки, которая не успела приехать. Оно личное.',
-      'Она говорит тихо и не просит ничего больше. Ты видишь, как она несколько раз проверяет часы, потом решительно прижимает коробку с нотами к груди.',
+      'Девушка представляется Ниной, поняв, что ты готов помочь. Бельский — её дед.',
+      '— Дед должен был сыграть вальс на площади, но передумал. В конверте письмо бабушки, которая не успела приехать. Оно личное.',
       '— Если передадите конверт ему в руки, я буду благодарна. Только не надо обещать, если вам неудобно. Я попробую приехать сама завтра.'
     ],[choice('Пообещать, что письмо останется личным.', 'conductor',{promise:true}),choice('Сказать, что постараешься, но не уверен в маршруте.', 'conductor',{promise:false})]),
     conductor: scene('Тёплый вагон','train-corridor.jpg',[
@@ -372,12 +396,12 @@ const winterNovel = (() => {
     ],[choice('Предложить сварить чай и спокойно подождать, пока он прочтёт письмо.', 'masterread',{wait:true}),choice('Помочь ему с механизмом, не заглядывая в письмо.', 'repair',{wait:false})]),
     repair: scene('Звенящая пружина','clockmaker.jpg',[
       'Ты придерживаешь крышку коробки, пока Бельский возвращает на место крошечную деталь. Механизм не сразу поддаётся движению. Потом тихо звенят три ноты, и старик замирает.',
-      '— Это первые такты. Слушайте, как будто ничего не случилось. А ведь случилось. Просто музыка этого не знает.',
+      '— Это первые такты. Слушайте, как будто мы снова репетируем вместе. Забавно, что музыка не замечает расстояния.',
       'Он улыбается на секунду, затем осторожно заворачивает механизм в ткань. Ты замечаешь, что письмо уже лежит открытым. Бельский просит не читать через плечо.'
     ],[choice('Подождать в другом конце мастерской.', 'masterread',{keptPrivate:true}),choice('Спросить, что написано в письме.', 'masterread',{keptPrivate:false})]),
     masterread: scene('Строки о январе','clockmaker.jpg',[
       'Бельский читает письмо долго. За окном становится совсем темно. Наконец он снимает очки, и улыбка, очень маленькая, появляется у него на лице.',
-      '— Она пишет: если однажды я захочу сыграть только для себя, это будет правильно. И если захочу поделиться музыкой, тоже. А главное, говорит, не держать её на замке из страха, что она исчезнет.',
+      '— Она пишет: если однажды я захочу сыграть только для себя, это будет правильно. И если захочу поделиться музыкой, тоже. А главное, говорит, не держать мелодию на замке только потому, что этой зимой они не вместе.',
       'Он берёт твою руку и благодарит за дорогу. В городе через сорок минут начнётся концерт. На стене есть телефон, а у соседей — сани. Теперь решение принадлежит ему, но он спрашивает, куда лучше отправиться.'
     ],[choice('Предложить провести вечер вдвоём, без публики.', 'privateConcert'),choice('Предложить позвать Нину, чтобы она впервые сыграла вальс вместе с дедом.', 'inviteNina'),choice('Предложить передать городу запись мелодии, а самому остаться дома.', 'recording')]),
     cityarrival: scene('Ветер над площадью','theater-stage.jpg',[
@@ -397,17 +421,17 @@ const winterNovel = (() => {
     ],[choice('Забрать письмо и настоять на личной передаче.', 'phone',{public:false}),choice('Разрешить упомянуть лишь, что Бельскому передали письмо, не открывая его.', 'courier',{public:true})]),
     courier: scene('Маленькая просьба','train-corridor.jpg',[
       'Ты находишь Матвея у станции. Он должен возвращаться к мастерской в новом году, но соглашается свернуть туда сегодня. Для него это крюк, и он просит только помочь собрать сумку.',
-      '— Я не знаю, что написано внутри, — говорит он. — Но помню, как Бельский ставил маленькую скамеечку возле ёлки, чтобы дети видели музыкантов. Надеюсь, у него будет хороший вечер.',
+      '— Я не знаю, что написано внутри. Но помню, как Бельский ставил маленькую скамеечку возле ёлки, чтобы дети видели музыкантов. Надеюсь, у него будет хороший вечер.',
       'Ты передаёшь конверт и оставляешь записку с объяснением. Перед полуночью Матвей звонит в зал: письмо дошло. Бельский просит поговорить с тобой ещё раз.'
     ],[choice('Устроить спокойный разговор для двоих и не передавать его на сцену.', 'phoneletter'),choice('Спросить, можно ли передать городу музыку только с его разрешения.', 'recording')]),
     phoneletter: scene('Голос по другую сторону','music-room.jpg',[
-      '— Я прочёл письмо, — говорит старик. — Я думал, если не стану играть, сохраню то, что было. Оказывается, можно иначе. Она пишет, что я волен выбрать любой вечер, лишь бы не заставлял себя выглядеть счастливым.',
+      '— Я прочёл письмо. Я думал, если не стану играть, сохраню нашу привычку играть вдвоём. Оказывается, можно иначе. Она пишет, что я волен выбрать любой вечер, лишь бы не заставлял себя выступать, если не хочется.',
       'Из соседней комнаты доносится пробный аккорд. В зале уже зажигают последние свечи. Ты спрашиваешь, чего хочет Бельский, и он неожиданно отвечает:',
       '— Хочу услышать Нину. И хочу, чтобы у города был праздник, даже если меня не будет на сцене. Только не делайте из этого торжественную речь. Просто музыку.'
     ],[choice('Позвонить Нине и предложить ей сыграть, если она сама захочет.', 'inviteNina'),choice('Попросить разрешения использовать запись его вальса.', 'recording'),choice('Не устраивать выступление: предложить ему тихий семейный вечер.', 'privateConcert')]),
     inviteNina: scene('Второй голос','music-room.jpg',[
       'Нина отвечает не сразу. Когда ты рассказываешь о просьбе деда, она молча слушает, а потом смеётся и говорит, что умеет играть только первые две страницы.',
-      '— Бабушка всё время начинала раньше меня, и я не успевала. Если дед не будет сердиться, конечно, сыграю. Но не хочу, чтобы все смотрели, как мы прощаемся с ней.',
+      '— Бабушка всё время начинала раньше меня, и я не успевала. Если дед не будет сердиться, конечно, сыграю. Но не хочу, чтобы все обсуждали, почему бабушка не приехала.',
       'Бельский согласен: концерт может быть совсем маленьким, для близких; или они могут вместе сыграть на площади, если Нина готова. Теперь ей тоже нужно предоставить выбор.'
     ],[choice('Оставить выступление камерным и личным.', 'privateConcert'),choice('Пригласить её на сцену, но не объяснять публике историю письма.', 'publicConcert')]),
     recording: scene('Музыка без выступления','botanist-study.jpg',[
@@ -417,7 +441,7 @@ const winterNovel = (() => {
     ],[choice('С согласия Бельского сохранить запись в архиве для будущих зим.', 'archiveEnd'),choice('Оставить мелодию подарком только для сегодняшнего вечера.', 'quietBroadcast')]),
     privateConcert: {ending:true,title:'Тёплый свет в окне',art:'clockmaker.jpg',text:[
       'В мастерской собираются трое. Нина играет неуверенно, порой останавливается, а Бельский подхватывает следующую фразу. За окнами валит снег. Когда часы бьют двенадцать, городская музыка слышна только издалека.',
-      'Вы не выходите к толпе. Зато старик впервые за эту зиму перестаёт бояться знакомой мелодии. Он кладёт письмо в ящик рядом с нотами и улыбается внучке.',
+      'Вы не выходите к толпе. Зато старик перестаёт тревожиться, что без жены привычный вальс будет звучать совсем иначе. Он кладёт письмо в ящик рядом с нотами и улыбается внучке.',
       'На следующее утро он сам звонит Марте и говорит, что, возможно, сыграет на площади в следующем году. Не потому, что обязан. Потому, что ему захотелось.'
     ]},
     publicConcert: {ending:true,title:'Вальс на двоих',art:'theater-stage.jpg',text:[
@@ -452,18 +476,33 @@ const winterNovel = (() => {
   "courier": "Матвей укладывает письмо во внутренний карман и показывает, что у него есть свободный свёрток: бумаги не намокнут. Он записывает номер телефона зала, чтобы Бельский мог ответить, когда захочет. В ожидании ты возвращаешься к оркестру. Музыканты спорят о порядке номеров, и оказывается, что даже задержка одного человека не отменяет весь праздник. Это успокаивает. Отныне не нужно бросаться в каждую проблему сразу: можно дождаться ответа адресата, а остальным предложить просто начать концерт по плану.",
   "phoneletter": "Бельский рассказывает, что всю осень избегал дочери и внучки, потому что, по его словам, не хотел тревожить их своим настроением. Он не понимал, что молчание выглядит иначе: Нина думала, будто он сердится именно на неё. Разговор по телефону даёт ему шанс впервые объясниться. Ты предлагаешь помочь соединить их, но не навязываешь идею большого представления. В соседнем зале всё громче шумят гости; ещё можно изменить завершающий номер программы. Тишина в маленькой комнате вдруг кажется удивительно нужной.",
   "inviteNina": "Нина показывает страницы нот, где бабушкины пометки написаны разными карандашами. Обе партии начинаются в разных тактах, поэтому никто не должен играть первую часть идеально без другого. Для неё это когда-то было развлечением: бабушка намеренно делала длинную паузу, а Нина старалась угадать начало. Сейчас она говорит об этом без прежнего страха. Если они сыграют, это будет не выступление ради зрителей, а возможность продолжить разговор с дедом. Можно приготовить сцену, но нельзя выбирать за них, насколько открытым будет этот момент.",
-  "recording": "Бельский просит не делать из записи торжественный ритуал. Она должна остаться музыкой, которую будут включать, если хочется. В архиве ему обещают отдельный подписанный футляр, а сотрудники объясняют, что могут подготовить копию с его согласия, не забирая оригинал. Его это устраивает, хотя решение не обязательно принимать сегодня. Когда цилиндр поставлен на стол, в комнате слышен знакомый лёгкий звон. Нина улыбается: в нём сохранилась маленькая неровность, та самая, которую так любила бабушка. Они снова могут выбирать, кто и когда услышит мелодию."
+  "recording": "Бельский просит не превращать запись в торжественный ритуал. Она должна остаться музыкой, которую будут включать, если хочется. В архиве ему обещают отдельный подписанный футляр, а сотрудники объясняют, что могут подготовить копию с его согласия, не забирая оригинал. Его это устраивает, хотя решение не обязательно принимать сегодня. Когда цилиндр поставлен на стол, в комнате слышен знакомый лёгкий звон. Нина улыбается: в нём сохранилась маленькая неровность, та самая, которую так любила бабушка. Они снова могут выбирать, кто и когда услышит мелодию."
 };
   for(const [id,p] of Object.entries(extraSceneText)) scenes[id].text.splice(scenes[id].text.length-1,0,p);
-  let state={node:'arrival', flags:{}, steps:0};
+  const portraitBySpeaker={Нина:['novel-nina.jpg','portrait-02.jpg'],Бельский:['novel-belsky.jpg','portrait-investigator.jpg'],Матвей:['novel-matvey.jpg','portrait-mechanic.jpg'],Марта:['novel-marta.jpg','portrait-archivist.jpg'],Дирижёр:['portrait-11.jpg','portrait-mechanic.jpg']};
+  const speakerByScene={arrival:'Нина',confide:'Нина',formal:'Нина',conductor:'Матвей',snowpath:'Бельский',masterdoor:'Бельский',repair:'Бельский',masterread:'Бельский',cityarrival:'Марта',phone:'Бельский',marta:'Дирижёр',courier:'Матвей',phoneletter:'Бельский',inviteNina:'Нина'};
+  let state={node:'arrival', flags:{}, steps:0, line:0};
   let opened=false;
-  function restore(){try{const s=JSON.parse(localStorage.getItem(key));if(s&&typeof s==='object'&&Object.hasOwn(scenes,s.node)&&s.flags&&typeof s.flags==='object'&&Number.isInteger(s.steps)&&s.steps>=0&&s.steps<=50)return {node:s.node,flags:s.flags,steps:s.steps};}catch{}return null;}
+  function restore(){try{const s=JSON.parse(localStorage.getItem(key));if(s&&typeof s==='object'&&Object.hasOwn(scenes,s.node)&&s.flags&&typeof s.flags==='object'&&Number.isInteger(s.steps)&&s.steps>=0&&s.steps<=50)return {node:s.node,flags:s.flags,steps:s.steps,line:Number.isInteger(s.line)&&s.line>=0&&s.line<=150?s.line:0};}catch{}return null;}
   function persist(){try{localStorage.setItem(key,JSON.stringify(state));return true;}catch{return false;}}
-  function shell(content){openModal('<section class="novel-shell">'+content+'</section>');}
-  function start(){
-    opened=true; const saved=restore();
-    if(saved){state=saved;shell('<span class="tag">Одиночная история</span><h2>Письмо на последний поезд</h2><img class="novel-image" src="/assets/train-platform.jpg" alt="Заснеженная железнодорожная платформа"><p class="novel-intro">Новогодняя визуальная новелла о случайной встрече, музыке и письме. Это самостоятельная история, без спойлеров к командным расследованиям.</p><div class="novel-actions"><button type="button" class="wide" data-novel-start="resume">Продолжить историю</button><button type="button" class="paperBtn wide" data-novel-start="restart">Начать заново</button><button type="button" class="quiet wide" data-novel-exit>Вернуться</button></div>');return;}
-    shell('<span class="tag">Одиночная история</span><h2>Письмо на последний поезд</h2><img class="novel-image" src="/assets/train-platform.jpg" alt="Заснеженная железнодорожная платформа"><p class="novel-intro">Одна зимняя ночь, случайная встреча и письмо, способное изменить судьбу праздника. В этой истории вы выбираете диалоги и маршрут; решения влияют на события и финал. ≈ 10–15 минут.</p><div class="novel-actions"><button type="button" class="wide" data-novel-start="new">Начать историю</button><button type="button" class="quiet wide" data-novel-exit>Вернуться</button></div>');
+  function shell(content){
+    const host=document.getElementById('modal');
+    if(host)host.classList.add('novel-mode');
+    openModal('<section class="novel-shell">'+content+'</section>');
+    const active=host?.querySelector('[data-novel-next].novel-next, [data-novel-choice], [data-novel-start]');
+    active?.focus({preventScroll:true});
+  }
+  function sceneArt(art,title){return '<img class="novel-scene-art" src="/assets/'+esc(art)+'" alt="'+esc(title)+'" loading="eager" decoding="async">';}
+  function menu(saved){
+    shell(sceneArt('train-platform.jpg','Заснеженная железнодорожная платформа')+'<div class="novel-scene-shade"></div><div class="novel-top"><span class="novel-tag">Одиночная история</span><button type="button" class="novel-exit" data-novel-exit aria-label="Вернуться в архив">✕</button></div><div class="novel-start-card"><span class="novel-kicker">31 декабря · 1905</span><h2>Письмо на последний поезд</h2><p>Одна зимняя ночь, случайная встреча и письмо. Ваши решения меняют диалоги, маршрут и финал. Отдельная история без спойлеров к расследованиям.</p><div class="novel-actions">'+(saved?'<button type="button" class="novel-choice primary" data-novel-start="resume">Продолжить историю <span aria-hidden="true">›</span></button><button type="button" class="novel-choice" data-novel-start="restart">Начать заново</button>':'<button type="button" class="novel-choice primary" data-novel-start="new">Начать историю <span aria-hidden="true">›</span></button>')+'</div><small>≈ 10–15 минут · прогресс хранится на этом устройстве</small></div>');
+  }
+  function start(){opened=true;const saved=restore();if(saved)state=saved;menu(saved);}
+  function leave(){
+    // Merely opening the start screen must not create progress.
+    if(restore()||state.line>0||state.steps>0)persist();
+    opened=false;
+    document.getElementById('modal')?.classList.remove('novel-mode');
+    closeModal();
   }
   function reaction(f,node){
     if(node==='conductor')return f.promise?'Ты проверяешь, что конверт всё ещё закрыт. Письмо останется личным — это единственное обещание, которое ты дал Нине.':'Ты разглаживаешь конверт и ещё раз напоминаешь себе: ты не отвечаешь за решения всей семьи. Можно помочь, не давая обещаний, которых не сможешь выполнить.';
@@ -475,28 +514,71 @@ const winterNovel = (() => {
     if(node==='privateConcert'&&f.route==='city')return 'Ты выезжаешь к мастерской позднее на санях Матвея. Зимняя дорога занимает больше времени, зато никто из близких Бельского не должен торопиться обратно.';
     return null;
   }
-  function render(){
-    const s=scenes[state.node],react=reaction(state.flags,state.node);const lines=react?[...s.text,react]:s.text;const paras=lines.map(p=>'<p class="novel-paragraph'+(p.startsWith('—')?' novel-dialogue':'')+'">'+esc(p)+'</p>').join('');
-    const buttons=s.ending?'<div class="novel-ending-note">История завершена. Другие решения могут привести к другому финалу.</div><button type="button" class="wide" data-novel-start="restart">Пройти ещё раз</button>': '<div class="novel-choices"><div class="novel-choice-label">Что вы сделаете?</div>'+s.choices.map((c,i)=>'<button type="button" class="novel-choice" data-novel-choice="'+i+'">'+esc(c.label)+'</button>').join('')+'</div>';
-    const saveStatus=persist()?'Прогресс сохранён на этом устройстве.':'Прогресс хранится только до закрытия страницы.';
-    shell('<div class="novel-top"><span class="tag">'+(s.ending?'Финал':'Визуальная новелла')+'</span><span class="novel-step">'+(s.ending?'Эпилог':'Глава '+(state.steps+1))+'</span></div><h2>'+esc(s.title)+'</h2><img class="novel-image" src="/assets/'+esc(s.art)+'" alt="Иллюстрация к сцене: '+esc(s.title)+'"><div class="novel-text">'+paras+'</div>'+buttons+'<div class="novel-footer"><span>'+esc(saveStatus)+'</span><button type="button" class="quiet wide" data-novel-exit>Сохранить и выйти</button></div>');
+  // Split prose at sentence boundaries, never present more than about 25 words per tap.
+  function chunks(text){
+    const sentences=typeof Intl!=='undefined'&&typeof Intl.Segmenter==='function'?Array.from(new Intl.Segmenter('ru',{granularity:'sentence'}).segment(text),x=>x.segment.trim()).filter(Boolean):text.match(/[^.!?…]+(?:[.!?…]+[»”"]?|$)/g)||[text];
+    const result=[];
+    for(const sentence of sentences){
+      const words=sentence.trim().split(/\s+/);let part='';let count=0;
+      for(const word of words){if(part&&(count>=24||part.length+word.length>155)){result.push(part);part='';count=0;}part+=(part?' ':'')+word;count++;}
+      if(part)result.push(part);
+    }
+    return result;
   }
-  function reset(){state={node:'arrival',flags:{},steps:0};persist();render();}
+  function dialogueLines(node,flags){
+    const s=scenes[node],react=reaction(flags,node);const paras=react?[...s.text,react]:s.text;
+    return paras.flatMap(p=>{
+      const spoken=p.startsWith('—');const speaker=spoken?(speakerByScene[node]||'Рассказчик'):'Рассказчик';
+      const text=spoken?p.replace(/^—\s*/,''):p;
+      return chunks(text).map(line=>({speaker,line}));
+    });
+  }
+  function portrait(speaker){const p=portraitBySpeaker[speaker];return p?'<div class="novel-portrait"><img src="/assets/'+esc(p[0])+'" data-novel-fallback="/assets/'+esc(p[1])+'" alt="Портрет: '+esc(speaker)+'"></div>':'<div class="novel-narrator" aria-hidden="true">✦</div>';}
+  function render(){
+    const s=scenes[state.node],lines=dialogueLines(state.node,state.flags);state.line=Math.max(0,Math.min(state.line,lines.length));const atChoice=state.line>=lines.length;
+    const l=lines[Math.min(state.line,lines.length-1)];
+    const head='<div class="novel-top"><div><span class="novel-tag">'+(s.ending?'Эпилог':'Глава '+(state.steps+1))+'</span><span class="novel-scene-title">'+esc(s.title)+'</span></div><button type="button" class="novel-exit" data-novel-exit aria-label="Сохранить и выйти">✕</button></div>';
+    let body;
+    if(atChoice){
+      const items=s.ending?'<p class="novel-ending-note">История завершена. Другие решения могут привести к другому финалу.</p><button type="button" class="novel-choice primary" data-novel-start="restart">Пройти ещё раз</button><button type="button" class="novel-choice" data-novel-exit>Вернуться в архив</button>':s.choices.map((c,i)=>'<button type="button" class="novel-choice" data-novel-choice="'+i+'"><span>'+esc(c.label)+'</span><span aria-hidden="true">›</span></button>').join('');
+      body='<div class="novel-dialog-panel novel-choice-panel"><div class="novel-choice-title">'+(s.ending?esc(s.title):'Что вы сделаете?')+'</div><div class="novel-actions">'+items+'</div><button type="button" class="novel-back-line" data-novel-prev aria-label="Вернуться на предыдущую реплику">‹ К последней реплике</button></div>';
+    }else{
+      body='<div class="novel-dialog-panel"><div class="novel-dialog-main" data-novel-tap>'+portrait(l.speaker)+'<div class="novel-dialog-copy"><span class="novel-speaker">'+esc(l.speaker)+'</span><p class="novel-line" aria-live="polite">'+esc(l.line)+'</p></div></div><div class="novel-dialog-bottom"><button type="button" class="novel-back-line" data-novel-prev '+(state.line===0?'disabled':'')+' aria-label="Предыдущая реплика">‹</button><span class="novel-progress">'+(state.line+1)+' / '+lines.length+'</span><button type="button" class="novel-next" data-novel-next aria-label="Следующая реплика">Далее <span aria-hidden="true">›</span></button></div></div>';
+    }
+    const saved=persist();
+    shell(sceneArt(s.art,s.title)+'<div class="novel-scene-shade"></div>'+head+'<div class="novel-dialog-zone">'+body+'<small class="novel-save">'+(saved?'Прогресс сохранён':'Не удалось сохранить прогресс')+'</small></div>');
+  }
+  function reset(){opened=true;state={node:'arrival',flags:{},steps:0,line:0};persist();render();}
+  function advance(){const n=dialogueLines(state.node,state.flags).length;if(state.line<n){state.line++;render();}}
+  function back(){if(state.line>0){state.line--;render();}}
+  function activeNovel(){return opened&&!!document.getElementById('modal')?.querySelector('.novel-shell');}
+  document.addEventListener('error',e=>{
+    const img=e.target;if(img?.dataset?.novelFallback){const path=img.dataset.novelFallback;delete img.dataset.novelFallback;img.src=path;}
+  },true);
   document.addEventListener('click',e=>{
-    const b=e.target.closest('button');if(!b)return;
+    const b=e.target.closest('button');if(!b){if(activeNovel()&&e.target.closest('[data-novel-tap]'))advance();return;}
     if(b.id==='novel-btn'){start();return;}
-    if(!opened)return;
-    if(b.hasAttribute('data-novel-exit')){persist();opened=false;closeModal();return;}
+    if(!activeNovel())return;
+    if(b.hasAttribute('data-novel-exit')){leave();return;}
     if(b.dataset.novelStart){if(b.dataset.novelStart==='resume')render();else if(b.dataset.novelStart==='new'||window.confirm('Начать историю заново? Текущий прогресс заменится.'))reset();return;}
+    if(b.hasAttribute('data-novel-next')){advance();return;}
+    if(b.hasAttribute('data-novel-prev')){back();return;}
     if(b.hasAttribute('data-novel-choice')){
       const idx=Number(b.dataset.novelChoice),s=scenes[state.node],c=s.choices?.[idx];
-      if(!c||!Object.hasOwn(scenes,c.to))return;
-      Object.assign(state.flags,c.set);state.node=c.to;state.steps++;render();
+      if(!c||state.line<dialogueLines(state.node,state.flags).length||!Object.hasOwn(scenes,c.to))return;
+      Object.assign(state.flags,c.set);state.node=c.to;state.steps++;state.line=0;render();
     }
+  });
+  document.addEventListener('keydown',e=>{
+    if(!activeNovel()||e.repeat)return;
+    if(e.key==='Escape'){e.preventDefault();leave();}
+    else if(e.key==='ArrowRight'&&document.querySelector('.novel-shell [data-novel-next]')){e.preventDefault();advance();}
+    else if(e.key==='ArrowLeft'&&document.querySelector('.novel-shell [data-novel-prev]')){e.preventDefault();back();}
   });
   return {start,scenes};
 })();
 function startNovel(){winterNovel.start()}
+
 
 init();
 </script></body></html>

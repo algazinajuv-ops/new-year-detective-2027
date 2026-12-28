@@ -46,4 +46,4 @@ Choose one of four original cases, 2–15 players, custom nickname, portrait and
 
 Run `npm test` for legacy and universal API coverage, including every player count and all four stories. The source and test files contain plot spoilers; do not read them if you plan to play.
 
-The optional adults-only case has a non-graphic fictional mystery and an optional exploration branch. A separate standalone single-player visual novel saves progress only on the current device. Feedback is written via a public submission endpoint with no public read API; only the Site owner can review the database table. No room identifiers are saved in feedback.
+The optional adults-only case has a non-graphic fictional mystery and an optional exploration branch. A separate standalone single-player visual novel presents full-screen illustrated scenes and character portraits, 19 scenes and four endings, and saves each dialogue step only on the current device. Feedback is written via a public submission endpoint with no public read API; only the Site owner can review the database table. No room identifiers are saved in feedback.
