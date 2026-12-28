@@ -42,6 +42,8 @@ npm run dev
 
 ## Universal party mode
 
-Choose one of three original cases, 2–15 players, custom nickname, portrait and a unique detective role with easy, medium or hard difficulty. Each case has five rounds; a separate solo training story runs entirely in the browser. The public page has no room registry. Joining requires the 8-character invitation code and players receive a random device token. Returning to the landing page retains only that device’s session. The host can explicitly close the room for all participants. Additive migrations preserve legacy rooms. All assets are original fictional illustrations.
+Choose one of four original cases, 2–15 players, custom nickname, portrait and a unique detective role with easy, medium or hard difficulty. Each case has five rounds; a separate solo training story runs entirely in the browser. The public page has no room registry. Joining requires the 8-character invitation code and players receive a random device token. Returning to the landing page retains only that device’s session. The host can explicitly close the room for all participants. Additive migrations preserve legacy rooms. All assets are original fictional illustrations.
 
-Run `npm test` for legacy and universal API coverage, including every player count and all three stories. The source and test files contain plot spoilers; do not read them if you plan to play.
+Run `npm test` for legacy and universal API coverage, including every player count and all four stories. The source and test files contain plot spoilers; do not read them if you plan to play.
+
+The optional adults-only case has a non-graphic fictional mystery and an optional exploration branch. A separate standalone single-player visual novel saves progress only on the current device. Feedback is written via a public submission endpoint with no public read API; only the Site owner can review the database table. No room identifiers are saved in feedback.

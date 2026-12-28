@@ -1,0 +1,3 @@
+ALTER TABLE rooms ADD COLUMN epilogue_open INTEGER NOT NULL DEFAULT 0;
+--> statement-breakpoint
+CREATE TABLE IF NOT EXISTS exploration (code TEXT NOT NULL REFERENCES rooms(code) ON DELETE CASCADE, stage INTEGER NOT NULL CHECK(stage BETWEEN 1 AND 5), role TEXT NOT NULL, PRIMARY KEY(code,stage));
