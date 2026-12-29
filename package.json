@@ -7,6 +7,7 @@
     "validate": "node scripts/validate-artifact.mjs",
     "dev": "node scripts/dev.mjs",
     "test": "node scripts/test.mjs && node scripts/test-party.mjs && node scripts/test-cases.mjs && node scripts/test-extensions.mjs",
-    "test:long": "node scripts/test-long.mjs"
+    "test:long": "node scripts/test-long.mjs && node scripts/test-long-v16.mjs",
+    "test:novel": "node scripts/test-novel-v16.mjs"
   }
 }
