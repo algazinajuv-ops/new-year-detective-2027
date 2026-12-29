@@ -6,9 +6,10 @@ const token=()=>rand(32,"0123456789abcdef");
 const LEGACY_AVATARS=["analyst","young-expert","archivist","mechanic","investigator"];
 const AVATARS=[...LEGACY_AVATARS,...Object.keys(ASSETS).filter(x=>/^portrait-\d\d\.jpg$/.test(x)).map(x=>x.slice(9,-4)).filter(x=>!["05","09","20"].includes(x)).sort()];
 const CASES={theater:{id:"theater",title:"Дело о пропавшей звезде",subtitle:"Ночь в зимнем театре",tagline:"31 декабря. Театральное украшение исчезло за несколько минут до полуночи.",caseIntro:CASE_INTRO,stages:STAGES,suspects:SUSPECTS,ending:ENDING,sceneArt:["vestibule.jpg","costume-room.jpg","clockmaker.jpg","music-room.jpg","theater-stage.jpg"]},train:TRAIN_CASE,manor:MANOR_CASE,adult:ADULT_CASE};
-const caseFor=r=>CASES[r.case_id]||CASES.theater;
-const caseSummary=c=>({id:c.id,title:c.title,subtitle:c.subtitle,tagline:c.tagline||c.caseIntro.split(".")[0]+".",inspiration:c.inspiration||null,contentWarning:c.contentWarning||null,image:c.id==="adult"?"murder-manor.jpg":c.sceneArt[0],rounds:c.stages.length});
-const publicCases=()=>Object.values(CASES).map(caseSummary);
+/*__LONG_STATE__*/
+const caseFor=r=>isLong(r)?LONG_CASE:CASES[r.case_id]||CASES.theater;
+const caseSummary=c=>({id:c.id,title:c.title,subtitle:c.subtitle,tagline:c.tagline||c.caseIntro.split(".")[0]+".",inspiration:c.inspiration||null,contentWarning:c.contentWarning||null,image:c.id==="adult"?"murder-manor.jpg":c.sceneArt[0],rounds:c.stages.length,personalSteps:c.personalSteps||null});
+const publicCases=()=>Object.values(CASES).map(c=>caseSummary(c.id==="theater"?LONG_CASE:c));
 const ROLE_SPECS=[
  ["Архивариус","medium","Читает документы, сверяет даты и показания."],
  ["Мастер шифров","hard","Собирает сложные закономерности, вводит коды и управляет механизмами."],
@@ -38,7 +39,7 @@ const seatInfo=(id,p,r)=>{const index=seatIndex(id),base=ROLES[ROLE_ORDER[index%
 const roleInfo=(r)=>({id:r,name:ROLES[r].name,specialty:ROLES[r].specialty,badge:ROLES[r].badge,glyph:ROLES[r].glyph});
 const rolesFor=(mode)=>ROLE_ORDER.slice(0,mode);
 const roomRoles=r=>r.party_size?partyRoles(r.party_size):rolesFor(r.mode);
-const designated=(stage,r)=>{if(!r.party_size)return inputRole(stage,r.mode);if(!r.rules_version)return partySeat(r.party_size<=5?(stage-1)%r.party_size:Math.floor((stage-1)*r.party_size/STAGES.length));
+const designated=(stage,r)=>{if(isLong(r))return partySeat((Math.max(stage,1)-1)%r.party_size);if(!r.party_size)return inputRole(stage,r.mode);if(!r.rules_version)return partySeat(r.party_size<=5?(stage-1)%r.party_size:Math.floor((stage-1)*r.party_size/STAGES.length));
  const slots=partyRoles(r.party_size),hard=slots.filter((_,i)=>roleSpec(i).difficulty==="hard"),medium=slots.filter((_,i)=>roleSpec(i).difficulty==="medium");
  return stage===3||stage===5?hard[stage===3?0:Math.min(1,hard.length-1)]:medium[(stage===4?2:stage-1)%medium.length];};
 const inputRole=(stage,mode)=>(["analyst","signs","mechanics","letters",mode===5?"tracker":"analyst"])[stage-1];
@@ -47,7 +48,7 @@ const validCode=(c)=>/^[A-Z2-9]{8}$/.test(c);
 const roomCode=(c)=>String(c||'').toUpperCase().replace(/[^A-Z2-9]/g,'');
 const q=(db,sql,...params)=>db.prepare(sql).bind(...params);
 const readRoom=(db,c)=>q(db,"SELECT * FROM rooms WHERE code=? AND updated_at>? AND closed_at IS NULL",c,now()-7*86400000).first();
-const readPlayers=async(db,c)=>(await q(db,"SELECT role,ready,joined_at,display_name,avatar FROM players WHERE code=? ORDER BY joined_at",c).all()).results;
+const readPlayers=async(db,c)=>(await q(db,"SELECT role,ready,joined_at,display_name,avatar,personal_done,personal_hint FROM players WHERE code=? ORDER BY joined_at",c).all()).results;
 function publicClue(c,suspects=SUSPECTS){const out={...c};if(out.people)out.people=out.people.map(id=>suspects.find(x=>x.id===id));return out;}
 function cluesFor(s,r,mode){return [...(s.clues[r]||[]),...(mode===4&&s.extraRole===r?s.clues.tracker:[])].map(c=>publicClue(c))}
 function stampDigit(room,stage,idx){let h=2166136261;for(const c of room.code+":"+stage+":"+idx+":"+room.created_at)h=Math.imul(h^c.charCodeAt(0),16777619);return String((h>>>0)%10)}
@@ -89,8 +90,9 @@ async function snapshot(db,room,player){
  const input=designated(stage,room),isParty=!!room.party_size;
  const list=roomRoles(room).map(r=>({ ...(isParty?seatInfo(r,players.find(p=>p.role===r),room):roleInfo(r)),joined:players.some(p=>p.role===r),ready:players.some(p=>p.role===r&&p.ready===stage)}));
  const response={code:room.code,mode:partyCount(room),party:isParty,stage,isHost,role:isParty?seatInfo(player.role,player,room):roleInfo(player.role),intro:isParty?(room.rules_version?"Тебе поручено личное досье: "+roleSpec(seatIndex(player.role)).description+" Работай с командой, осматривай документы и делись находками. "+scenario.caseIntro:ROLES[ROLE_ORDER[seatIndex(player.role)%ROLE_ORDER.length]].intro):ROLES[player.role].intro,people:list,caseInfo:caseSummary(scenario),caseIntro:scenario.caseIntro,stageCount:stages.length,attempts:room.attempts,hintCount:room.hint_count,startedAt:room.started_at,complete:done,lastEvent:room.last_event,allReady:list.every(p=>p.joined&&p.ready),allJoined:list.every(p=>p.joined)};
- if(current){response.current={candidates:stage===2&&player.role===input?scenario.suspects.map(({id,name,job,look,initial})=>({id,name,job,look,initial})):null,title:current.title,subtitle:current.subtitle,room:current.room,image:scenario.sceneArt[stage-1],duration:current.duration,scene:current.scene,task:current.task,inputRole:input,fields:player.role===input?current.fields:[],sealCount:isParty&&player.role===input?room.party_size:0,clues:roomClues(current,player.role,room),hints:current.hints.slice(0,room.hint_count)};}
- if(stage>1)response.notebook=stages.slice(0,Math.min(stage-1,stages.length)).map((s,i)=>({n:i+1,title:s.title,clues:roomClues(s,player.role,room),result:s.success}));
+ if(isLong(room)){response.long=true;if(current){response.current={title:current.title,subtitle:current.subtitle,room:current.room,image:scenario.sceneArt[stage-1],duration:current.duration,scene:current.scene,task:current.task,inputRole:input,fields:[],sealCount:room.party_size,clues:[],hints:current.hints.slice(0,room.hint_count)};response.personal=longSnapshotParts(room,player,players)}if(stage>1)response.notebook=stages.slice(0,Math.min(stage-1,stages.length)).map((s,i)=>({n:i+1,title:s.title,clues:[],result:s.success}));}
+ else if(current){response.current={candidates:stage===2&&player.role===input?scenario.suspects.map(({id,name,job,look,initial})=>({id,name,job,look,initial})):null,title:current.title,subtitle:current.subtitle,room:current.room,image:scenario.sceneArt[stage-1],duration:current.duration,scene:current.scene,task:current.task,inputRole:input,fields:player.role===input?current.fields:[],sealCount:isParty&&player.role===input?room.party_size:0,clues:roomClues(current,player.role,room),hints:current.hints.slice(0,room.hint_count)};}
+ if(!isLong(room)&&stage>1)response.notebook=stages.slice(0,Math.min(stage-1,stages.length)).map((s,i)=>({n:i+1,title:s.title,clues:roomClues(s,player.role,room),result:s.success}));
  if(room.case_id==="adult"){
  const found=await readExploration(db,room.code),mine=found.filter(x=>x.role===player.role);
  if(current&&player.role===explorationRole(room,stage)){const got=mine.some(x=>x.stage===stage);response.current.explore={position:explorationPos[stage-1],found:got,evidence:got?hiddenEvidence(room,stage):null}}
@@ -138,7 +140,7 @@ async function api(req,env,path){
  }
  if(path==="/api/create"&&b.party===true){
    const mode=Number(b.mode);if(!Number.isInteger(mode)||mode<2||mode>15||!validProfile(b))return err("Выберите число игроков, имя и портрет.");
-   const fresh=b.caseId!==undefined;if(fresh&&(!Object.hasOwn(CASES,b.caseId)||!partyRoles(mode).includes(b.role)))return err("Выберите расследование и роль.");if(b.caseId==="adult"&&b.adultConsent!==true)return err("Это дело 18+. Подтвердите выбор.");const role=fresh?b.role:partySeat(0),secret=token();let code,created=false;for(let i=0;i<5;i++){code=rand(8);const t=now();const ins=await q(db,"INSERT OR IGNORE INTO rooms(code,mode,party_size,host,stage,created_at,updated_at,attempts,hint_count,last_event,case_id,rules_version) VALUES(?,4,?,?,0,?,?,0,0,'',?,?)",code,mode,role,t,t,fresh?b.caseId:null,fresh?1:null).run();if(ins.meta.changes>0){created=true;break;}}
+   const fresh=b.caseId!==undefined;if(fresh&&(!Object.hasOwn(CASES,b.caseId)||!partyRoles(mode).includes(b.role)))return err("Выберите расследование и роль.");if(b.caseId==="adult"&&b.adultConsent!==true)return err("Это дело 18+. Подтвердите выбор.");const role=fresh?b.role:partySeat(0),secret=token();let code,created=false;for(let i=0;i<5;i++){code=rand(8);const t=now();const ins=await q(db,"INSERT OR IGNORE INTO rooms(code,mode,party_size,host,stage,created_at,updated_at,attempts,hint_count,last_event,case_id,rules_version) VALUES(?,4,?,?,0,?,?,0,0,'',?,?)",code,mode,role,t,t,fresh?b.caseId:null,fresh?(b.caseId==="theater"&&b.storyVersion===2?2:1):null).run();if(ins.meta.changes>0){created=true;break;}}
    if(!created)return err("Не получилось создать комнату, попробуйте ещё раз.",503);
    await q(db,"INSERT INTO players(code,role,token,ready,joined_at,display_name,avatar,name_key) VALUES(?,?,?,-1,?,?,?,?)",code,role,secret,now(),cleanName(b.name),b.avatar,cleanName(b.name).toLowerCase()).run();return json({code,token:secret,role});
  }
@@ -197,8 +199,23 @@ async function api(req,env,path){
    if(stage!==0)return err("Дело уже началось. Ваше место сохранено.",409);
    if(isHost)return err("Создатель может открыть эту комнату снова с сохранённого входа.",409);
    await q(db,"DELETE FROM players WHERE code=? AND role=? AND token=?",code,player.role,player.token).run();return json({left:true});
+ }else if(path==="/api/personal-answer"||path==="/api/personal-hint"){
+   if(!isLong(room)||stage<1||stage>8||b.stage!==stage)return err("Эта личная загадка уже изменилась.",409);
+   const done=longProgress(room,player),step=done-(stage-1)*5;
+   if(step<0||step>=5||b.index!==done+1)return err("Эта личная загадка уже изменилась.",409);
+   const puzzle=longGenerated(room,seatIndex(player.role),stage-1,step);
+   if(path==="/api/personal-hint"){
+     await q(db,"UPDATE players SET personal_hint=MIN(personal_hint+1,?) WHERE code=? AND role=? AND personal_done=?",puzzle.hints.length,code,player.role,done).run();
+   }else{
+     if(!Array.isArray(b.answers)||b.answers.length!==puzzle.answer.length||!b.answers.every(v=>typeof v==="string"))return err("Заполните все элементы ответа.");
+     if(!puzzle.answer.every((v,i)=>norm(v)===norm(b.answers[i])))return err("Пока не совпадает. Рассмотрите улики ещё раз или запросите подсказку.",422);
+     const result=await q(db,"UPDATE players SET personal_done=personal_done+1,personal_hint=0 WHERE code=? AND role=? AND personal_done=? AND EXISTS(SELECT 1 FROM rooms WHERE code=? AND stage=?)",code,player.role,done,code,stage).run();
+     if(!result.meta.changes)return err("Эта загадка уже решена.",409);
+   }
+   await q(db,"UPDATE rooms SET updated_at=? WHERE code=?",now(),code).run();
  }else if(path==="/api/ready"){
    if(stage<1||stage>stages.length||b.stage!==stage)return err("Раунд уже изменился.",409);
+   if(isLong(room)&&b.ready!==false&&longProgress(room,player)<stage*5)return err("Сначала решите все пять личных загадок этой главы.",409);
    await q(db,"UPDATE players SET ready=? WHERE code=? AND role=? AND EXISTS(SELECT 1 FROM rooms WHERE code=? AND stage=?)",b.ready===false?-1:stage,code,player.role,code,stage).run();
    await q(db,"UPDATE rooms SET updated_at=? WHERE code=?",now(),code).run();
  }else if(path==="/api/hint"){
@@ -209,6 +226,13 @@ async function api(req,env,path){
    if(player.role!==designated(stage,room))return err("Ответ вводит назначенный участник.",403);
    const s=stages[stage-1];const players=await readPlayers(db,code);
    if(players.length!==partyCount(room)||!players.every(p=>p.ready===stage))return err("Сначала каждый участник должен сообщить, что готов.",409);
+   if(isLong(room)){
+     if(!players.every(p=>Number(p.personal_done)>=stage*5))return err("Не все личные загадки решены.",409);
+     if(norm(b.seals)!==longCode(room,stage))return err("Печати пока не совпадают. Сверьте номер каждого оттиска.",422);
+     const result=await q(db,"UPDATE rooms SET stage=stage+1,attempts=0,hint_count=0,updated_at=?,last_event=? WHERE code=? AND stage=?",now(),s.success,code,stage).run();
+     if(!result.meta.changes)return err("Участники уже перешли дальше.",409);
+     const next=await readRoom(db,code);return snapshot(db,next,player);
+   }
    if(!Array.isArray(b.answers)||b.answers.length!==s.correct.length)return err("Заполните все поля ответа.");
    const seals=room.party_size?Array.from({length:room.party_size},(_,i)=>stampDigit(room,stage,i)).join(""):null;
    const correct=s.correct.every((v,i)=>norm(v)===norm(b.answers[i]))&&(!seals||norm(b.seals)===seals);
@@ -219,7 +243,7 @@ async function api(req,env,path){
    const result=await q(db,"UPDATE rooms SET stage=stage+1,attempts=0,hint_count=0,updated_at=?,last_event=? WHERE code=? AND stage=?",now(),s.success,code,stage).run();
    if(!result.meta.changes)return err("Участники уже перешли дальше.",409);
  }else return err("Такого действия нет.",404);
- const newRoom=await readRoom(db,code);return snapshot(db,newRoom,player);
+ const newRoom=await readRoom(db,code);const newPlayer=isLong(newRoom)?await q(db,"SELECT * FROM players WHERE code=? AND role=?",code,player.role).first():player;return snapshot(db,newRoom,newPlayer);
 }
 export default {async fetch(req,env){const url=new URL(req.url);try{
  if(url.pathname.startsWith('/assets/') && req.method==="GET"){const name=url.pathname.slice(8);const encoded=Object.hasOwn(ASSETS,name)?ASSETS[name]:null;if(!encoded)return new Response("Not found",{status:404});const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));return new Response(bytes,{headers:{"Content-Type":"image/jpeg","Cache-Control":"public,max-age=86400","X-Content-Type-Options":"nosniff"}})}

@@ -6,6 +6,7 @@
     "build": "bash scripts/build.sh",
     "validate": "node scripts/validate-artifact.mjs",
     "dev": "node scripts/dev.mjs",
-    "test": "node scripts/test.mjs && node scripts/test-party.mjs && node scripts/test-cases.mjs && node scripts/test-extensions.mjs"
+    "test": "node scripts/test.mjs && node scripts/test-party.mjs && node scripts/test-cases.mjs && node scripts/test-extensions.mjs",
+    "test:long": "node scripts/test-long.mjs"
   }
 }
