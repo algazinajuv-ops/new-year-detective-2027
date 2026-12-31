@@ -1,0 +1,14 @@
+{
+  "name": "severnaya-roza-vercel",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "dependencies": {
+    "express": "5.1.0"
+  },
+  "scripts": {
+    "start": "node src/index.js"
+  }
+}
