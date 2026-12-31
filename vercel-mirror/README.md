@@ -1,0 +1,1 @@
+Deployment mirror for the public game; no secrets or database copies. Import this repository into Vercel, use branch vercel-mirror and root directory vercel-mirror. Framework Express, Hobby plan. The upstream game remains the source of truth; the mirror accepts only game routes. Verify access from Moscow and test a fresh room before sharing.\n
